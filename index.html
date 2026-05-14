@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Singularity | The Mask</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.png" type="image/png">
+</head>
+<body>
+    <div class="vignette" id="vignette"></div>
+
+    <section id="mask-input-overlay">
+        <div class="input-box glass">
+            <h2 class="cinzel">Name this Mask</h2>
+            <p class="subtitle">Why did you wear it? What is it hiding?</p>
+            <textarea id="mask-description" placeholder="Speak your truth..." spellcheck="false"></textarea>
+            <button id="submit-mask" class="bloom-btn">Let it Bloom</button>
+        </div>
+    </section>
+
+    <main class="scene">
+        <div class="mist"></div>
+        <video id="webcam" autoplay playsinline muted></video>
+        <div class="mask main-mask" id="center-mask"></div>
+        <div class="mask-orbit" id="orbit-container"></div>
+        
+        <footer class="inner-voice">
+            <div id="dialogue" class="cinzel"></div>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

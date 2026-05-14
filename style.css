@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300&display=swap');
+
+:root {
+    --accent: #ffffff;
+    --gold-dim: rgba(212, 175, 55, 0.3);
+}
+
+body, html {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: #000; color: #fff; font-family: 'Inter', sans-serif;
+    overflow: hidden;
+}
+
+.cinzel { font-family: 'Cinzel', serif; letter-spacing: 2px; }
+
+/* Atmosphere */
+.vignette {
+    position: fixed; inset: 0;
+    background: radial-gradient(circle at center, transparent 25%, rgba(0,0,0,0.98) 100%);
+    pointer-events: none; z-index: 20;
+}
+
+.mist {
+    position: absolute; inset: -50%; 
+    background: radial-gradient(circle, transparent 20%, rgba(20,30,25,0.4) 80%);
+    z-index: 1; animation: drift 80s linear infinite;
+}
+
+@keyframes drift { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* The Self & The Mask */
+#webcam {
+    position: absolute; width: 200px; height: 280px; top: 48%; left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 45% 45% 50% 50% / 40% 40% 60% 60%;
+    object-fit: cover; opacity: 0; z-index: 5;
+    filter: grayscale(100%) contrast(1.1);
+    transition: opacity 2s ease, filter 2s ease;
+}
+
+.mask {
+    position: absolute; background: url('mask.png') no-repeat center/contain;
+}
+
+.main-mask {
+    width: 300px; height: 400px; z-index: 10;
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    pointer-events: none; transition: opacity 1.5s ease, transform 0.1s ease-out;
+}
+
+.mask-orbit { position: absolute; inset: 0; z-index: 15; pointer-events: none; }
+
+.small-mask {
+    width: 75px; height: 95px; opacity: 0.4; cursor: pointer;
+    pointer-events: auto; transition: 0.5s all ease;
+}
+
+.small-mask:hover { opacity: 1; filter: drop-shadow(0 0 10px var(--accent)); }
+
+/* Interactive UI */
+#mask-input-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.92);
+    display: none; justify-content: center; align-items: center; z-index: 1000;
+}
+
+.glass {
+    background: rgba(15, 15, 15, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 0 40px rgba(0,0,0,0.5);
+}
+
+.input-box {
+    padding: 50px; text-align: center; width: 400px; border-radius: 2px;
+}
+
+.subtitle { font-size: 0.8rem; opacity: 0.5; margin-bottom: 20px; }
+
+textarea {
+    width: 100%; height: 100px; margin-bottom: 25px; background: rgba(0,0,0,0.5);
+    color: #fff; border: 1px solid #333; padding: 15px; font-family: 'Inter';
+    outline: none; resize: none;
+}
+
+button {
+    background: none; border: 1px solid #fff; color: #fff;
+    padding: 12px 30px; cursor: pointer; font-family: 'Cinzel';
+    text-transform: uppercase; transition: 0.3s;
+}
+
+button:hover { background: #fff; color: #000; letter-spacing: 2px; }
+
+.inner-voice {
+    position: absolute; bottom: 12%; left: 50%; transform: translateX(-50%);
+    width: 85%; text-align: center; font-size: 1.3rem; z-index: 30;
+    text-shadow: 0 0 15px rgba(255,255,255,0.2);
+}
+
+/* Physics Objects */
+.flower-petal {
+    position: fixed; width: 100px; height: 100px;
+    background: url('flower.png') no-repeat center/contain;
+    z-index: 50; pointer-events: none;
+    transition: top 4s cubic-bezier(0.2, 0.8, 0.2, 1), left 4s ease-out, transform 4s, opacity 1.5s;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { opacity: 0.7; } 50% { opacity: 1; text-shadow: 0 0 20px #fff; }
+}
